@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Checkout — Jaman's Homemade Food{% endblock %}
+
+{% block content %}
+<section class="checkout-section">
+  <div class="container">
+    <h1>Checkout</h1>
+    <div class="checkout-layout">
+
+      <!-- Left: contact info -->
+      <div class="checkout-card">
+        <h3>Contact Information</h3>
+        {% if current_user.is_authenticated %}
+          <p style="font-size:0.9rem; color:var(--brown-mid); margin-bottom:20px;">
+            Ordering as <strong>{{ current_user.name }}</strong> ({{ current_user.email }})
+          </p>
+        {% else %}
+          <p style="font-size:0.88rem; color:var(--brown-lt); margin-bottom:16px;">
+            <a href="{{ url_for('login') }}" style="color:var(--saffron); font-weight:600;">Log in</a>
+            to track your orders, or continue as guest below.
+          </p>
+          <div class="guest-email-field">
+            <label for="guest-email">Email address *</label>
+            <input type="email" id="guest-email" placeholder="you@example.com" />
+          </div>
+        {% endif %}
+
+        <h3 style="margin-top:24px;">Payment</h3>
+        <p style="font-size:0.88rem; color:var(--brown-lt); margin-bottom:20px;">
+          You'll be redirected to Stripe's secure checkout to complete your payment.
+          We accept all major credit & debit cards.
+        </p>
+
+        <button id="stripe-checkout-btn" class="btn btn-primary btn-full btn-lg">
+          🔒 Pay Securely with Stripe — ${{ "%.2f"|format(total) }}
+        </button>
+
+        <div class="stripe-notice">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Payments are encrypted and processed securely by Stripe
+        </div>
+      </div>
+
+      <!-- Right: order summary -->
+      <div class="cart-summary-card">
+        <h3>Your Order</h3>
+        <div class="order-items-list">
+          {% for pid, item in cart.items() %}
+          <div class="order-item">
+            <img src="{{ item.image_url }}" alt="{{ item.name }}" class="order-item-img"
+                 onerror="this.src='https://placehold.co/56x56/f5e6d3/8b4513?text=Food'" />
+            <div class="order-item-info">
+              <div class="order-item-name">{{ item.name }}</div>
+              <div class="order-item-qty">{{ item.quantity }} {{ item.price_unit }}</div>
+            </div>
+            <div class="order-item-price">${{ "%.2f"|format(item.price * item.quantity) }}</div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div style="margin-top:20px; border-top:1px solid var(--cream-dk); padding-top:16px;">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>${{ "%.2f"|format(total) }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>{% if total >= 50 %}<span style="color:var(--green);font-weight:700;">Free</span>{% else %}Calculated at checkout{% endif %}</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span>${{ "%.2f"|format(total) }}</span>
+          </div>
+        </div>
+        <a href="{{ url_for('cart') }}" class="btn btn-ghost btn-sm btn-full" style="margin-top:10px;">
+          ← Edit Cart
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('stripe-checkout-btn').addEventListener('click', async function () {
+  const btn = this;
+  const guestEmailInput = document.getElementById('guest-email');
+  const guestEmail = guestEmailInput ? guestEmailInput.value.trim() : '';
+
+  if (guestEmailInput && !guestEmail) {
+    guestEmailInput.focus();
+    guestEmailInput.style.borderColor = 'var(--red)';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Redirecting to Stripe…';
+
+  const formData = new FormData();
+  if (guestEmail) formData.append('email', guestEmail);
+
+  try {
+    const resp = await fetch('/create-checkout-session', {
+      method: 'POST',
+      body: formData
+    });
+    const data = await resp.json();
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      alert('Error: ' + (data.error || 'Something went wrong. Please try again.'));
+      btn.disabled = false;
+      btn.textContent = '🔒 Pay Securely with Stripe — ${{ "%.2f"|format(total) }}';
+    }
+  } catch (err) {
+    alert('Network error. Please try again.');
+    btn.disabled = false;
+    btn.textContent = '🔒 Pay Securely with Stripe — ${{ "%.2f"|format(total) }}';
+  }
+});
+</script>
+{% endblock %}

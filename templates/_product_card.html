@@ -1,0 +1,23 @@
+<article class="product-card">
+  <a href="{{ url_for('product_detail', product_id=product.id) }}">
+    <div class="product-card-img">
+      <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy"
+           onerror="this.src='https://placehold.co/400x300/f5e6d3/8b4513?text={{ product.name|urlencode }}'" />
+      <span class="product-badge">{{ product.category }}</span>
+    </div>
+  </a>
+  <div class="product-card-body">
+    <span class="product-category">{{ product.category }}</span>
+    <h3 class="product-name">
+      <a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a>
+    </h3>
+    <p class="product-desc">{{ product.description }}</p>
+    <div class="product-footer">
+      <span class="product-price">{{ product.price_label }}</span>
+      <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+        <input type="hidden" name="quantity" value="1" />
+        <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+</article>

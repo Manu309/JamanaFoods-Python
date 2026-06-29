@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Your Cart — Jaman's Homemade Food{% endblock %}
+
+{% block content %}
+<section class="cart-section">
+  <div class="container">
+    <h1>Your Cart</h1>
+
+    {% if cart %}
+    <div class="cart-layout">
+      <!-- Items -->
+      <div>
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pid, item in cart.items() %}
+            <tr>
+              <td>
+                <div class="cart-item-info">
+                  <img src="{{ item.image_url }}" alt="{{ item.name }}" class="cart-item-img"
+                       onerror="this.src='https://placehold.co/70x70/f5e6d3/8b4513?text=Food'" />
+                  <div>
+                    <div class="cart-item-name">{{ item.name }}</div>
+                    <div class="cart-item-unit">per {{ item.price_unit }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>{{ item.price_label }}</td>
+              <td>
+                <form action="{{ url_for('update_cart', product_id=pid|int) }}" method="POST" class="cart-qty-form">
+                  <input type="number" name="quantity" value="{{ item.quantity }}"
+                         min="0.5" step="0.5" class="cart-qty-input" />
+                  <button type="submit" class="btn btn-outline btn-sm">Update</button>
+                </form>
+              </td>
+              <td><strong>${{ "%.2f"|format(item.price * item.quantity) }}</strong></td>
+              <td>
+                <a href="{{ url_for('remove_from_cart', product_id=pid|int) }}" class="cart-remove">Remove</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div style="margin-top:16px; display:flex; gap:12px;">
+          <a href="{{ url_for('shop') }}" class="btn btn-ghost btn-sm">← Continue Shopping</a>
+          <a href="{{ url_for('clear_cart') }}" class="btn btn-sm"
+             style="color:var(--red);border:1.5px solid var(--red);"
+             onclick="return confirm('Clear your entire cart?')">Clear Cart</a>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="cart-summary-card">
+        <h3>Order Summary</h3>
+        {% for pid, item in cart.items() %}
+        <div class="summary-row">
+          <span>{{ item.name }} × {{ item.quantity }}</span>
+          <span>${{ "%.2f"|format(item.price * item.quantity) }}</span>
+        </div>
+        {% endfor %}
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>{% if total >= 50 %}Free{% else %}Calculated at checkout{% endif %}</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span>${{ "%.2f"|format(total) }}</span>
+        </div>
+        <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-full btn-lg">Proceed to Checkout</a>
+        <p style="text-align:center; font-size:0.78rem; color:var(--brown-lt); margin-top:12px;">
+          🔒 Secure checkout powered by Stripe
+        </p>
+      </div>
+    </div>
+
+    {% else %}
+    <div class="cart-empty">
+      <div style="font-size:4rem;">🛒</div>
+      <p>Your cart is empty — let's fix that!</p>
+      <a href="{{ url_for('shop') }}" class="btn btn-primary btn-lg">Browse Our Sweets & Snacks</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Login — Jaman's Homemade Food{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="auth-sub">Log in to track orders and check out faster.</p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" required autocomplete="email"
+               placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password"
+               placeholder="••••••••" />
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="remember" name="remember" />
+        <label for="remember">Keep me logged in</label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg">Log In</button>
+    </form>
+
+    <p class="auth-link">
+      Don't have an account? <a href="{{ url_for('register') }}">Create one — it's free</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

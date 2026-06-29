@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Jaman's Homemade Food — Authentic South Indian Sweets & Snacks{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Handcrafted in Austin, Texas</p>
+      <h1 class="hero-title">Taste the tradition<br>of South India</h1>
+      <p class="hero-sub">Every sweet and snack is made fresh with pure ghee, time-honored recipes, and generations of love — just like home.</p>
+      <div class="hero-cta">
+        <a href="{{ url_for('shop') }}" class="btn btn-primary btn-lg">Shop Now</a>
+        <a href="{{ url_for('shop', category='Sweets') }}" class="btn btn-ghost btn-lg">Browse Sweets</a>
+      </div>
+    </div>
+    <div class="hero-badges">
+      <div class="badge-card">
+        <span class="badge-icon">🏺</span>
+        <strong>Pure Ghee</strong>
+        <span>Always</span>
+      </div>
+      <div class="badge-card">
+        <span class="badge-icon">🌿</span>
+        <strong>No Preservatives</strong>
+        <span>Ever</span>
+      </div>
+      <div class="badge-card">
+        <span class="badge-icon">🎁</span>
+        <strong>Gift Ready</strong>
+        <span>Packaging</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories-section">
+  <div class="container">
+    <h2 class="section-title">What We Make</h2>
+    <div class="category-grid">
+      <a href="{{ url_for('shop', category='Sweets') }}" class="category-card category-sweets">
+        <div class="category-card-inner">
+          <span class="cat-icon">🍮</span>
+          <h3>Sweets</h3>
+          <p>Laddus, Katlis, Kajas & more — traditional mithai for every occasion</p>
+          <span class="cat-link">Shop Sweets →</span>
+        </div>
+      </a>
+      <a href="{{ url_for('shop', category='Snacks') }}" class="category-card category-snacks">
+        <div class="category-card-inner">
+          <span class="cat-icon">🫙</span>
+          <h3>Snacks</h3>
+          <p>Murukulu, Mixture, Chekkalu & more — crispy snacks for every mood</p>
+          <span class="cat-link">Shop Snacks →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Sweets -->
+<section class="products-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Popular Sweets</h2>
+      <a href="{{ url_for('shop', category='Sweets') }}" class="see-all">See all →</a>
+    </div>
+    <div class="product-grid">
+      {% for product in sweets[:4] %}
+        {% include '_product_card.html' %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Story Banner -->
+<section class="story-banner">
+  <div class="container">
+    <div class="story-inner">
+      <div class="story-text">
+        <p class="story-eyebrow">Our Story</p>
+        <h2>Made fresh. Made with love.</h2>
+        <p>Jaman's Homemade Food brings the flavors of Andhra Pradesh to your doorstep. Every recipe has been passed down through generations — made with the same care and quality as it would be in a traditional home kitchen.</p>
+        <p>We use pure ghee, freshly sourced ingredients, and zero preservatives. Every batch is made to order so you receive the freshest product possible.</p>
+      </div>
+      <div class="story-icons">
+        <div class="story-icon-item"><span>🫙</span><strong>Made to Order</strong></div>
+        <div class="story-icon-item"><span>🛡️</span><strong>No Additives</strong></div>
+        <div class="story-icon-item"><span>📦</span><strong>Carefully Packed</strong></div>
+        <div class="story-icon-item"><span>🚚</span><strong>Ships Nationwide</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Snacks -->
+<section class="products-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Popular Snacks</h2>
+      <a href="{{ url_for('shop', category='Snacks') }}" class="see-all">See all →</a>
+    </div>
+    <div class="product-grid">
+      {% for product in snacks %}
+        {% include '_product_card.html' %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

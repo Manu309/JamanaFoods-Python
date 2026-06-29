@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{% if active_category == 'All' %}Shop All{% else %}{{ active_category }}{% endif %} — Jaman's Homemade Food{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="shop-header">
+    <h1>{% if active_category == 'All' %}All Products{% else %}{{ active_category }}{% endif %}</h1>
+    <div class="category-tabs">
+      <a href="{{ url_for('shop') }}" class="tab-btn {% if active_category == 'All' %}active{% endif %}">All</a>
+      <a href="{{ url_for('shop', category='Sweets') }}" class="tab-btn {% if active_category == 'Sweets' %}active{% endif %}">🍮 Sweets</a>
+      <a href="{{ url_for('shop', category='Snacks') }}" class="tab-btn {% if active_category == 'Snacks' %}active{% endif %}">🫙 Snacks</a>
+    </div>
+  </div>
+  <div class="shop-body">
+    {% if products %}
+      <div class="product-grid">
+        {% for product in products %}{% include '_product_card.html' %}{% endfor %}
+      </div>
+    {% else %}
+      <div class="cart-empty">
+        <p>No products found in this category.</p>
+        <a href="{{ url_for('shop') }}" class="btn btn-primary">View All Products</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

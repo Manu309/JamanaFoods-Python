@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found — Jaman's Homemade Food{% endblock %}
+{% block content %}
+<section class="error-section">
+  <div class="error-card">
+    <div style="font-size:4rem; margin-bottom:16px;">🍮</div>
+    <h1 style="font-size:2rem; margin-bottom:12px;">Page Not Found</h1>
+    <p style="color:var(--brown-lt); margin-bottom:24px;">
+      Looks like this page got eaten! Let's get you back to our sweets & snacks.
+    </p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+  </div>
+</section>
+{% endblock %}

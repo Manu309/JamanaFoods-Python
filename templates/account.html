@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}My Account — Jaman's Homemade Food{% endblock %}
+
+{% block content %}
+<section class="account-section">
+  <div class="container">
+    <div class="account-header">
+      <h1>Hello, {{ current_user.name }}! 👋</h1>
+      <p>Member since {{ current_user.created_at.strftime('%B %Y') }}</p>
+    </div>
+
+    <h2 style="margin-bottom:20px;">Order History</h2>
+    {% if orders %}
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Date</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td><strong>#{{ order.id }}</strong></td>
+          <td>{{ order.created_at.strftime('%b %d, %Y') }}</td>
+          <td>
+            <div class="order-items-mini">
+              {% for item in order.items %}
+                {{ item.product.name if item.product else 'Unknown' }}{% if not loop.last %}, {% endif %}
+              {% endfor %}
+            </div>
+          </td>
+          <td><strong>${{ "%.2f"|format(order.total_amount) }}</strong></td>
+          <td>
+            <span class="status-{{ order.status }}">{{ order.status|title }}</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="cart-empty">
+      <div style="font-size:3rem;">📦</div>
+      <p>You haven't placed any orders yet.</p>
+      <a href="{{ url_for('shop') }}" class="btn btn-primary">Start Shopping</a>
+    </div>
+    {% endif %}
+
+    <div style="margin-top:32px;">
+      <a href="{{ url_for('logout') }}" class="btn btn-ghost btn-sm">Log Out</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
